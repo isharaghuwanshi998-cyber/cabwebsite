@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cab Driver Trip Entry</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #4f46e5;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3730a3;
+    }
+
+    .success {
+      text-align: center;
+      color: green;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Cab Trip Entry</h2>
+
+    <select id="driver_name">
+      <option value="">Select Driver</option>
+      <option>Driver 1</option>
+      <option>Driver 2</option>
+      <option>Driver 3</option>
+      <option>Driver 4</option>
+      <option>Driver 5</option>
+    </select>
+
+    <input type="number" id="trip_number" placeholder="Trip Number">
+    <input type="number" id="start_km" placeholder="Start KM">
+    <input type="number" id="end_km" placeholder="End KM">
+
+    <button onclick="submitData()">Submit Trip</button>
+
+    <div class="success" id="message"></div>
+  </div>
+
+<script>
+function submitData() {
+
+  const data = {
+    driver_name: document.getElementById("driver_name").value,
+    trip_number: document.getElementById("trip_number").value,
+    start_km: document.getElementById("start_km").value,
+    end_km: document.getElementById("end_km").value
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbyoOSsFb17-z2ipuMGEY5CREsf87jfmmdXfnQuv1suWqz3ZFK2W7xiB5nTLQXOEaJ6J/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(res => {
+    document.getElementById("message").innerHTML = "Trip Saved Successfully!";
+  })
+  .catch(error => {
+    alert("Error submitting data");
+  });
+}
+</script>
+
+</body>
+</html>
